@@ -1,15 +1,24 @@
 package com.learning.entity;
 
-public class Employee {
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
+// entity ma hamari table ka name aaata ha
+@Entity(name="hclEmp")
+
+public class Employee {
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY) // after using this id dena ki jarurat nahi constuctor ma or main ma 
 	private int id;
 	private String name,gender;
 	private int salary;
 	
 //	argument cont
-	public Employee(int id, String name, String gender, int salary) {
+	public Employee( String name, String gender, int salary) {
 		super();
-		this.id = id;
+	//	this.id = id;
 		this.name = name;
 		this.gender = gender;
 		this.salary = salary;

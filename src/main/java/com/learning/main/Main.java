@@ -8,7 +8,7 @@ import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 public class Main {
 	public static void main(String[] args) {
- Employee e= new Employee(1,"Ansh","male",60000);
+ Employee e= new Employee("rohit","male",60000);
  Configuration cfg=new Configuration().configure("hibernate.cfg.xml");
  SessionFactory sessionFactory = cfg.buildSessionFactory();
 
