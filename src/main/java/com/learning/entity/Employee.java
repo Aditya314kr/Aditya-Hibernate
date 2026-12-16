@@ -7,9 +7,9 @@ public class Employee {
 	private int salary;
 	
 //	argument cont
-	public Employee(int id, String name, String gender, int salary) {
+	public Employee( String name, String gender, int salary) {
 		super();
-		this.id = id;
+		
 		this.name = name;
 		this.gender = gender;
 		this.salary = salary;
