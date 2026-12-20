@@ -6,7 +6,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 // entity ma hamari table ka name aaata ha
-@Entity(name="emp")
+@Entity(name="hclemp")
 
 public class Employee {
 @Id
