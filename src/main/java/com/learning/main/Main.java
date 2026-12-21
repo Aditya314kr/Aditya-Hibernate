@@ -11,92 +11,58 @@ import org.hibernate.query.MutationQuery;
 import org.hibernate.query.Query;
 
 import com.learning.configuration.HibernateConfiguration;
+import com.learning.entity.Address;
 import com.learning.entity.Employee;
 import java.util.List;
 
 public class Main {
 	public static void main(String[] args) {
- Employee e= new Employee();
+		Employee employee1 = new Employee("Vimal", "Male", 9000);
+		
+		Address address1 = new Address( "Noida", "UP");
  
+		// here we set address hence  isse foreign key wale col ma address wala 
+		// ka primary mey aajayega 
+		employee1.setAddress(address1);
 
+		// here we set employee hence  isse foreign key wale col ma employeeid   
+				// ka primary mey aajayega 
+		address1.setEmployee(employee1);
 	SessionFactory sessionFactory = HibernateConfiguration.getSessionFactory();
 
 	Session session = sessionFactory.openSession();
 	
 	Transaction transaction = session.beginTransaction();
 
-	//session.persist(e);
 
-//	transaction.commit();
-	
-	
-	// 3 method use to fetch data are get,find,load
-	
-	/* use get
-	Employee employee= session.get(Employee.class,3);
-	System.out.println(employee);
-	*/
-	
-	
-	/* use find
-		Employee employee= session.find(Employee.class,3);
-	System.out.println(employee);
-	 */
-	
-	
-	/* use load
-session.load(e,2);
-	System.out.println(e);
- */
-	
-	
-	
-//	using hql
-//	Query query = session.createQuery("from hclemp",Employee.class);
-//	List list = query.list(); 
-//or List list = query.getResultList();   
+	session.persist(employee1);
+	session.persist(address1);
 
-//	System.out.println(list);
-	
-	// * using hql pagination or kaha se kaha tak traversal karna ha 
-	//query.setFirstResult(3);
-//	query.setMaxResults(5);
-	
-	//List list = query.list(); 
-//	System.out.println(list);
-	
-	/* using mutation query for update the data into table
-	
-	
-	MutationQuery mutationQuery = session.createMutationQuery("update hclemp set name = :n , gender=:g where id = :i");
-	
-	mutationQuery.setParameter("n", "Pradhan Ji");
-	mutationQuery.setParameter("g", "male");
-	mutationQuery.setParameter("i", 6);
-	mutationQuery.executeUpdate();
+
 	transaction.commit();
-	*/
-	
-	/*
-	// delete ke liya data from table
-	MutationQuery mutationQuery = session.createMutationQuery("delete from hclemp where id = :i");
+	// we call find method to fetch data also we use getter to get address
+	Employee employee = session.find(Employee.class, 1);
+	System.out.println(employee);
+	System.out.println(employee.getAddress());
 
-	mutationQuery.setParameter("i", 7);
-
-	mutationQuery.executeUpdate();
-  transaction.commit();
-	*/
-	
-	
-// ya max name find ke liya
-	Query q = session.createQuery("select max(name) from hclemp");
-
-	List list = q.getResultList();
-
-	System.out.println(list);
-//	sessionFactory.close();
-	
  
+	
+	// check at consloe ki address wale part and getemployee using get
+	
+	
+	Address address = session.find(Address.class, 1);
+	System.out.println(address);
+	System.out.println(address.getEmployee());
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
  // session factory ko close kar diya karne ke badh end ma voh destroy kar deta ha table 
  sessionFactory.close();
 }

@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 
 // entity ma hamari table ka name aaata ha
 @Entity(name="hclemp")
@@ -14,7 +15,11 @@ public class Employee {
 	private int id;
 	private String name,gender;
 	private int salary;
+
 	
+// table ki mapping kar rahe ha yaha address se using one to one 	
+	@OneToOne
+	private Address address;
 //	argument cont
 	public Employee( String name, String gender, int salary) {
 		super();
@@ -30,6 +35,16 @@ public class Employee {
 		// TODO Auto-generated constructor stub
 	}
 
+	// getter and setter for addresss jo create kiya
+	public Address getAddress() {
+		return address;
+	}
+
+	public void setAddress(Address address) {
+		this.address = address;
+	}
+	
+	
 	
 	
 	// gettert & setter
