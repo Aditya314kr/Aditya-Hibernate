@@ -5,7 +5,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import java.util.List;
+
 
 // entity ma hamari table ka name aaata ha
 @Entity(name="hclemp")
@@ -19,8 +22,8 @@ public class Employee {
 
 	
 // table ki mapping kar rahe ha yaha address se using one to one 	
-	@OneToOne(cascade=CascadeType.ALL)
-	private Address address;
+	@OneToMany(cascade=CascadeType.ALL)
+	private List<Address> address;
 //	argument cont
 	public Employee( String name, String gender, int salary) {
 		super();
@@ -36,18 +39,19 @@ public class Employee {
 		// TODO Auto-generated constructor stub
 	}
 
-	// getter and setter for addresss jo create kiya
-	public Address getAddress() {
+
+	
+	
+	// list jo create ki uske liya getter and setter bana liya humne
+	
+	public List<Address> getAddress() {
 		return address;
 	}
 
-	public void setAddress(Address address) {
+	public void setAddress(List<Address> address) {
 		this.address = address;
 	}
-	
-	
-	
-	
+
 	// gettert & setter
 	public int getId() {
 		return id;
