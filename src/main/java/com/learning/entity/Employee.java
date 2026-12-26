@@ -22,7 +22,7 @@ public class Employee {
 
 	
 // table ki mapping kar rahe ha yaha address se using one to one 	
-	@OneToMany(cascade=CascadeType.ALL)
+	@OneToMany(mappedBy="employee")
 	private List<Address> address;
 //	argument cont
 	public Employee( String name, String gender, int salary) {

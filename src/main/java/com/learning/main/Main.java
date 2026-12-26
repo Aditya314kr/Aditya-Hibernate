@@ -72,6 +72,8 @@ public class Main {
 	session.persist(address3);
 	session.persist(address4);
 
+	transaction.commit();
+
 	Employee employee= session.find(Employee.class, 1);
 System.out.println(employee);
 System.out.println(employee.getAddress());
@@ -101,8 +103,6 @@ System.out.println(add4.getEmployee());
 
 
 
-
-	transaction.commit();
 	
 
 
