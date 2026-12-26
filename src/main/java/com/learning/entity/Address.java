@@ -15,18 +15,7 @@ public class Address {
 	private int id;
 	private String city, state;
 	
-	@OneToOne(mappedBy = "address")
-	private Employee employee;
 
-	
-	// getter of employee
-	public Employee getEmployee() {
-		return employee;
-	}
-	// set employee 
-	public void setEmployee(Employee employee) {
-		this.employee = employee;
-	}
 
 	public Address() {
 		super();

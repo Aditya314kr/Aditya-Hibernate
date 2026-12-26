@@ -1,5 +1,6 @@
 package com.learning.entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,7 +19,7 @@ public class Employee {
 
 	
 // table ki mapping kar rahe ha yaha address se using one to one 	
-	@OneToOne
+	@OneToOne(cascade=CascadeType.ALL)
 	private Address address;
 //	argument cont
 	public Employee( String name, String gender, int salary) {
